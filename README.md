@@ -166,6 +166,18 @@ scores).
   (CV F1 0.6335 vs 0.6334), so "best" here means "best in this comparison", not
   "clearly superior".
 
+## Konclussion
+
+**In plain English:** This project predicts which telecom customers are about to leave, so the retention team can call them first.
+
+**The bottom line:** Our best model catches about 8 out of 10 customers who will actually leave. That's far better than guessing — a "nobody leaves" model would only be right 73% of the time but miss everyone.
+
+**What this means for business:** By calling the 40% of customers flagged as highest risk, the team can potentially save about 75 customers. At $500 average customer value and $20 per contact cost, this approach could retain roughly $37K worth of business for about $11.7K in calling costs — a net benefit of about $25.7K.
+
+**Key takeaway:** Don't rely on overall accuracy (74%) — focus on recall. Missing a churner is expensive; calling an extra customer is cheap. The model helps prioritize who to call first.
+
+**Next steps:** Try the prediction tool yourself, or adjust the threshold if your team can contact more or fewer customers.
+
 ## Technical Details
 
 Full methodology, cross-validation tables, all experiment results, and the

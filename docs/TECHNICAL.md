@@ -394,6 +394,18 @@ notebook.
 
 ---
 
+## Konclussion
+
+**Business outcome:** The selected model (Gradient Boosting + SMOTE) with a tuned threshold of 0.405 identifies 80% of customers who will churn, while keeping the contact workload at about 40% of the test base. This means the retention team can prioritize their calls to the highest-risk customers rather than contacting everyone.
+
+**Why this matters:** In the test set, the model caught 299 out of 374 actual churners (80% recall). Compared to a simple baseline that contacts 318 people and catches only 209 churners, this model catches 90 more churners even though it contacts 265 more people. Under the assumptions of $500 customer value, $20 per contact, and 25% retention success rate, the expected net benefit is about $25.7K.
+
+**Decision rule:** Call customers with a churn probability above 0.405. This keeps the campaign within roughly 40% of the customer base while catching most who will leave.
+
+**Caveats:** The dataset is a public snapshot (7,043 customers), probabilities are not yet calibrated, and the test set was already used earlier in the project so these scores are slightly optimistic. A fresh holdout would give cleaner numbers. Also, "recall" is the key metric here — missing a churner is far more costly than an extra phone call.
+
+---
+
 ## 10. Changelog
 
 - **2026-12-07** — Added Streamlit dashboard (`app.py`), SHAP + permutation
