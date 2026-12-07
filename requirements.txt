@@ -1,0 +1,18 @@
+# Core
+pandas==2.3.3
+numpy==2.2.5
+scikit-learn==1.7.2
+imbalanced-learn==0.14.2
+
+# Visualization
+matplotlib==3.10.9
+seaborn==0.13.2
+
+# Model persistence
+joblib==1.6.0
+
+# Notebook
+jupyterlab>=4.0
+nbconvert>=7.0
+nbformat>=5.0
+ipykernel>=6.0
