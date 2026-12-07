@@ -1,0 +1,83 @@
+{
+  "model": {
+    "name": "GradientBoosting",
+    "resampling": "SMOTE",
+    "artifact": "Model/best_model.joblib",
+    "hyperparameters": {
+      "ccp_alpha": 0.0,
+      "criterion": "friedman_mse",
+      "learning_rate": 0.1,
+      "loss": "log_loss",
+      "max_depth": 3,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "n_estimators": 50,
+      "random_state": 42,
+      "subsample": 1.0,
+      "tol": 0.0001,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "model_selection": {
+    "criterion": "cross-validation F1 (mean over 5 folds)",
+    "cv_f1": 0.633484,
+    "cv_recall": 0.723077,
+    "cv_precision": 0.563929,
+    "cv_roc_auc": 0.845556,
+    "note": "Model chosen before test-set evaluation; earlier versions compared on test, so test scores are mildly optimistic."
+  },
+  "threshold": {
+    "value": 0.405,
+    "method": "out-of-fold expected net benefit with a 40% contact-capacity limit",
+    "selected_on": "5-fold out-of-fold predictions on the training split",
+    "assumptions": {
+      "customer_value_usd": 500,
+      "contact_cost_usd": 20,
+      "retention_success_rate": 0.25,
+      "max_contact_rate": 0.4
+    },
+    "oof_metrics": {
+      "recall": 0.796,
+      "precision": 0.528,
+      "contact_rate": 0.4001,
+      "net_benefit_usd": 103670
+    }
+  },
+  "test_metrics_at_threshold": {
+    "accuracy": 0.7445,
+    "precision": 0.512,
+    "recall": 0.7995,
+    "f1": 0.6242,
+    "roc_auc": 0.8413,
+    "true_negatives": 750,
+    "false_positives": 285,
+    "false_negatives": 75,
+    "true_positives": 299,
+    "contacted": 584,
+    "contact_rate": 0.4145
+  },
+  "risk_bands": {
+    "low_upper": 0.3,
+    "medium_upper": 0.6,
+    "high_upper": 1.0,
+    "note": "Risk bands are a communication aid and are independent of the 0.405 decision threshold."
+  },
+  "data": {
+    "source": "IBM Telco Customer Churn (Kaggle)",
+    "rows": 7043,
+    "churn_rate": 0.2654,
+    "split": "80/20 stratified",
+    "test_rows": 1409
+  },
+  "reproducibility": {
+    "random_state": 42,
+    "python": "3.10.22",
+    "scikit_learn": "1.7.2",
+    "imbalanced_learn": "0.14.2"
+  },
+  "generated_at": "2026-12-07T10:46:53.678877+00:00"
+}
