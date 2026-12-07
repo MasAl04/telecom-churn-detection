@@ -11,7 +11,6 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from sklearn.model_selection import train_test_split
 
 from src.predict import load_metadata, load_model, score
 
@@ -48,6 +47,7 @@ def get_metadata() -> dict:
 
 @st.cache_data
 def get_test_scored():
+    from sklearn.model_selection import train_test_split
     df = load_dataset()
     X = df.drop(columns=["Churn"])
     y = df["Churn"].map({"No": 0, "Yes": 1})
