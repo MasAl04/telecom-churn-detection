@@ -143,13 +143,20 @@ resolves.
 ## Run the Dashboard
 
 ```bash
-streamlit run app.py
+streamlit run Streamlit/app.py
 ```
 
-Four pages: **Overview** (key metrics + retention simulator), **Customer Analysis**
-(churn rate by segment), **Model Performance** (all experiments, confusion matrix,
-ROC, SHAP), and **Churn Prediction** (single customer or batch CSV, with downloadable
-scores).
+Five pages: **Overview** (key metrics + SHAP drivers), **Data explorer** (class
+balance, churn rate by segment, outliers, data quality), **Model performance**
+(interactive test-set threshold, confusion matrix, ROC, experiment tables,
+diagnostics, SHAP), **Retention simulator** (threshold and business assumptions),
+and **Churn prediction** (single customer or batch CSV, with downloadable scores).
+
+The original single-file dashboard is still available:
+
+```bash
+streamlit run app.py
+```
 
 ## Limitations
 
@@ -192,8 +199,9 @@ Supporting files:
 - `Model/churn.ipynb` — end-to-end notebook
 - `Model/model_metadata.json` — tuned threshold, assumptions, and version info
 - `src/explain.py` — permutation importance + SHAP report
-- `app.py` — Streamlit dashboard
-- `tests/` — scoring and CLI tests
+- `Streamlit/` — multi-page Streamlit dashboard (`streamlit run Streamlit/app.py`)
+- `app.py` — original single-file Streamlit dashboard
+- `tests/` — scoring, CLI, and dashboard tests
 
 ```bash
 pytest -q                 # run tests

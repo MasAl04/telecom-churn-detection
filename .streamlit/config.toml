@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#2F6B9A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FA"
+textColor = "#1F2937"
+borderColor = "#D8DEE6"
+linkColor = "#2F6B9A"
+baseRadius = "medium"
+showWidgetBorder = true
+baseFontSize = 15
+headingFontSizes = ["1.75rem", "1.35rem", "1.1rem", "1rem", "0.9rem", "0.85rem"]
+headingFontWeights = [650, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.55rem"
+redColor = "#C44E52"
+greenColor = "#2E8B57"
+orangeColor = "#D97706"
+chartCategoricalColors = ["#2F6B9A", "#C44E52", "#2E8B57", "#D97706", "#7C5CBF", "#6B7280"]

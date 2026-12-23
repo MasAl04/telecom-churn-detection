@@ -6,14 +6,18 @@
     "hyperparameters": {
       "ccp_alpha": 0.0,
       "criterion": "friedman_mse",
+      "init": null,
       "learning_rate": 0.1,
       "loss": "log_loss",
       "max_depth": 3,
+      "max_features": null,
+      "max_leaf_nodes": null,
       "min_impurity_decrease": 0.0,
       "min_samples_leaf": 1,
       "min_samples_split": 2,
       "min_weight_fraction_leaf": 0.0,
       "n_estimators": 50,
+      "n_iter_no_change": null,
       "random_state": 42,
       "subsample": 1.0,
       "tol": 0.0001,
@@ -24,14 +28,10 @@
   },
   "model_selection": {
     "criterion": "cross-validation F1 (mean over 5 folds)",
-    "cv_f1": 0.633484,
-    "cv_recall": 0.723077,
-    "cv_precision": 0.563929,
-    "cv_roc_auc": 0.845556,
-    "note": "Model chosen before test-set evaluation; earlier versions compared on test, so test scores are mildly optimistic."
+    "cv_f1": 0.6334835746655403
   },
   "threshold": {
-    "value": 0.405,
+    "value": 0.404,
     "method": "out-of-fold expected net benefit with a 40% contact-capacity limit",
     "selected_on": "5-fold out-of-fold predictions on the training split",
     "assumptions": {
@@ -41,37 +41,27 @@
       "max_contact_rate": 0.4
     },
     "oof_metrics": {
-      "recall": 0.796,
-      "precision": 0.528,
-      "contact_rate": 0.4001,
-      "net_benefit_usd": 103670
+      "net_benefit_usd": 103940,
+      "recall": 0.797324414715719,
+      "contacts": 2253
     }
   },
   "test_metrics_at_threshold": {
-    "accuracy": 0.7445,
-    "precision": 0.512,
-    "recall": 0.7995,
-    "f1": 0.6242,
-    "roc_auc": 0.8413,
-    "true_negatives": 750,
-    "false_positives": 285,
-    "false_negatives": 75,
-    "true_positives": 299,
-    "contacted": 584,
-    "contact_rate": 0.4145
+    "accuracy": 0.7452093683463449,
+    "precision": 0.5128205128205128,
+    "recall": 0.8021390374331551,
+    "f1": 0.6256517205422315,
+    "roc_auc": 0.8412604303908651
   },
   "risk_bands": {
     "low_upper": 0.3,
     "medium_upper": 0.6,
-    "high_upper": 1.0,
-    "note": "Risk bands are a communication aid and are independent of the 0.405 decision threshold."
+    "high_upper": 1.0
   },
   "data": {
     "source": "IBM Telco Customer Churn (Kaggle)",
-    "rows": 7043,
-    "churn_rate": 0.2654,
-    "split": "80/20 stratified",
-    "test_rows": 1409
+    "rows": 7021,
+    "churn_rate": 0.2653698707936959
   },
   "reproducibility": {
     "random_state": 42,
@@ -79,5 +69,5 @@
     "scikit_learn": "1.7.2",
     "imbalanced_learn": "0.14.2"
   },
-  "generated_at": "2026-12-07T10:46:53.678877+00:00"
+  "generated_at": "2026-12-15T11:11:14.987811+00:00"
 }
