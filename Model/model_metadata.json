@@ -60,7 +60,7 @@
   },
   "data": {
     "source": "IBM Telco Customer Churn (Kaggle)",
-    "rows": 7021,
+    "rows": 7043,
     "churn_rate": 0.2653698707936959
   },
   "reproducibility": {
@@ -69,5 +69,5 @@
     "scikit_learn": "1.7.2",
     "imbalanced_learn": "0.14.2"
   },
-  "generated_at": "2026-12-23T17:12:31.651484+00:00"
+  "generated_at": "2026-12-23T17:23:19.707344+00:00"
 }
