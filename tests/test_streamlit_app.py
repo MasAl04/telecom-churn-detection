@@ -16,7 +16,6 @@ PAGES = [
     ("app_pages/overview.py", "Overview"),
     ("app_pages/data_explorer.py", "Data explorer"),
     ("app_pages/model_performance.py", "Model performance"),
-    ("app_pages/retention_sim.py", "Retention simulator"),
     ("app_pages/predict.py", "Churn prediction"),
 ]
 

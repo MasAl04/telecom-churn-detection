@@ -43,11 +43,6 @@ page = st.navigation(
             icon=":material/analytics:",
         ),
         st.Page(
-            "app_pages/retention_sim.py",
-            title="Retention simulator",
-            icon=":material/savings:",
-        ),
-        st.Page(
             "app_pages/predict.py",
             title="Churn prediction",
             icon=":material/online_prediction:",
