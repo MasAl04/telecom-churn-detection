@@ -58,6 +58,53 @@ NUMERIC_COLUMNS = ["SeniorCitizen", "tenure", "MonthlyCharges", "TotalCharges"]
 
 CATEGORICAL_COLUMNS = [c for c in FEATURE_COLUMNS if c not in NUMERIC_COLUMNS]
 
+INTERNET_ADDON_COLUMNS = [
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+]
+NO_INTERNET_SERVICE = "No internet service"
+NO_PHONE_SERVICE = "No phone service"
+
+
+def service_combination_issues(features: pd.DataFrame) -> list[str]:
+    """Return descriptions of rows that violate the dataset's service rules."""
+    issues: list[str] = []
+    if features.empty:
+        return issues
+
+    internet = features["InternetService"].astype(str)
+    no_internet = internet.eq("No")
+    for column in INTERNET_ADDON_COLUMNS:
+        if column not in features.columns:
+            continue
+        values = features[column].astype(str)
+        invalid = (no_internet & values.ne(NO_INTERNET_SERVICE)) | (
+            ~no_internet & ~values.isin(["Yes", "No"])
+        )
+        for row in features.index[invalid]:
+            issues.append(
+                f"row {row}: InternetService={internet.loc[row]} but "
+                f"{column}={values.loc[row]}"
+            )
+
+    phone = features["PhoneService"].astype(str)
+    no_phone = phone.eq("No")
+    if "MultipleLines" in features.columns:
+        values = features["MultipleLines"].astype(str)
+        invalid = (no_phone & values.ne(NO_PHONE_SERVICE)) | (
+            ~no_phone & ~values.isin(["Yes", "No"])
+        )
+        for row in features.index[invalid]:
+            issues.append(
+                f"row {row}: PhoneService={phone.loc[row]} but "
+                f"MultipleLines={values.loc[row]}"
+            )
+    return issues
+
 
 @st.cache_data(ttl="1h", max_entries=8)
 def load_dataset() -> pd.DataFrame:
@@ -255,6 +302,9 @@ __all__ = [
     "FEATURE_COLUMNS",
     "FIGURES_DIR",
     "GREY",
+    "INTERNET_ADDON_COLUMNS",
+    "NO_INTERNET_SERVICE",
+    "NO_PHONE_SERVICE",
     "NUMERIC_COLUMNS",
     "RANDOM_STATE",
     "RED",
@@ -272,6 +322,7 @@ __all__ = [
     "net_benefit_curve",
     "read_report",
     "score",
+    "service_combination_issues",
     "simulate_economics",
     "threshold_metrics",
 ]

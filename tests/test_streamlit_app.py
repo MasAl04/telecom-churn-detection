@@ -62,3 +62,51 @@ def test_single_customer_prediction_renders_result():
     assert not at.exception
     labels = [metric.label for metric in at.metric]
     assert labels == ["Churn probability", "Risk band", "Action"]
+
+
+def test_addons_follow_internet_service():
+    at = AppTest.from_file(str(APP), default_timeout=30).run()
+    at.switch_page("app_pages/predict.py").run(timeout=30)
+    assert not at.exception
+
+    at.selectbox(key="f_internet").select("No").run(timeout=30)
+    assert not at.exception
+    for key in (
+        "f_security",
+        "f_backup",
+        "f_protection",
+        "f_support",
+        "f_tv",
+        "f_movies",
+    ):
+        box = at.selectbox(key=key)
+        assert box.value == "No internet service"
+        assert box.options == ["No internet service"]
+        assert box.disabled
+
+    at.selectbox(key="f_internet").select("Fiber optic").run(timeout=30)
+    assert not at.exception
+    box = at.selectbox(key="f_security")
+    assert box.value == "No"
+    assert box.options == ["No", "Yes"]
+    assert not box.disabled
+
+
+def test_multiple_lines_follows_phone_service():
+    at = AppTest.from_file(str(APP), default_timeout=30).run()
+    at.switch_page("app_pages/predict.py").run(timeout=30)
+    assert not at.exception
+
+    at.selectbox(key="f_phone").select("No").run(timeout=30)
+    assert not at.exception
+    box = at.selectbox(key="f_multiple")
+    assert box.value == "No phone service"
+    assert box.options == ["No phone service"]
+    assert box.disabled
+
+    at.selectbox(key="f_phone").select("Yes").run(timeout=30)
+    assert not at.exception
+    box = at.selectbox(key="f_multiple")
+    assert box.value == "No"
+    assert box.options == ["No", "Yes"]
+    assert not box.disabled

@@ -4,11 +4,14 @@ import streamlit as st
 from churn_utils import (
     CATEGORICAL_COLUMNS,
     FEATURE_COLUMNS,
+    NO_INTERNET_SERVICE,
+    NO_PHONE_SERVICE,
     categorical_options,
     get_metadata,
     get_model,
     load_dataset,
     score,
+    service_combination_issues,
 )
 
 metadata = get_metadata()
@@ -43,7 +46,7 @@ with single_tab:
         for column in CATEGORICAL_COLUMNS
     }
 
-    with st.form("single_customer", border=True):
+    with st.container(border=True):
         st.subheader("Customer details")
         col1, col2, col3 = st.columns(3, gap="large")
 
@@ -87,9 +90,31 @@ with single_tab:
             dependents = st.selectbox(
                 "Dependents", options["Dependents"], key="f_dependents"
             )
-            phone = st.selectbox("Phone service", options["PhoneService"], key="f_phone")
+            phone_options = options["PhoneService"]
+            phone_index = (
+                phone_options.index("Yes") if "Yes" in phone_options else 0
+            )
+            phone = st.selectbox(
+                "Phone service",
+                phone_options,
+                index=phone_index,
+                key="f_phone",
+            )
+            if phone == "No":
+                multiple_options = [NO_PHONE_SERVICE]
+            else:
+                multiple_options = [
+                    value
+                    for value in options["MultipleLines"]
+                    if value != NO_PHONE_SERVICE
+                ]
+            if st.session_state.get("f_multiple") not in multiple_options:
+                st.session_state["f_multiple"] = multiple_options[0]
             multiple = st.selectbox(
-                "Multiple lines", options["MultipleLines"], key="f_multiple"
+                "Multiple lines",
+                multiple_options,
+                key="f_multiple",
+                disabled=phone == "No",
             )
             internet = st.selectbox(
                 "Internet service", options["InternetService"], key="f_internet"
@@ -97,24 +122,37 @@ with single_tab:
 
         with col3:
             st.markdown("**Add-on services**")
-            security = st.selectbox(
-                "Online security", options["OnlineSecurity"], key="f_security"
-            )
-            backup = st.selectbox(
-                "Online backup", options["OnlineBackup"], key="f_backup"
-            )
-            protection = st.selectbox(
-                "Device protection", options["DeviceProtection"], key="f_protection"
-            )
-            support = st.selectbox(
-                "Tech support", options["TechSupport"], key="f_support"
-            )
-            tv = st.selectbox("Streaming TV", options["StreamingTV"], key="f_tv")
-            movies = st.selectbox(
-                "Streaming movies", options["StreamingMovies"], key="f_movies"
-            )
+            if internet == "No":
+                addon_options = [NO_INTERNET_SERVICE]
+                st.caption(
+                    "No internet service selected: add-ons are fixed to "
+                    "`No internet service`."
+                )
+            else:
+                addon_options = [
+                    value
+                    for value in options["OnlineSecurity"]
+                    if value != NO_INTERNET_SERVICE
+                ]
 
-        submitted = st.form_submit_button(
+            def addon_selectbox(label: str, key: str) -> str:
+                if st.session_state.get(key) not in addon_options:
+                    st.session_state[key] = addon_options[0]
+                return st.selectbox(
+                    label,
+                    addon_options,
+                    key=key,
+                    disabled=internet == "No",
+                )
+
+            security = addon_selectbox("Online security", "f_security")
+            backup = addon_selectbox("Online backup", "f_backup")
+            protection = addon_selectbox("Device protection", "f_protection")
+            support = addon_selectbox("Tech support", "f_support")
+            tv = addon_selectbox("Streaming TV", "f_tv")
+            movies = addon_selectbox("Streaming movies", "f_movies")
+
+        submitted = st.button(
             "Score customer", type="primary", icon=":material/online_prediction:"
         )
 
@@ -208,48 +246,65 @@ with batch_tab:
                 if missing:
                     st.error(f"Missing columns: {missing}")
                 else:
-                    try:
-                        result = score(
-                            get_model(),
-                            features,
-                            threshold=threshold,
-                            low_upper=low_upper,
-                            medium_upper=medium_upper,
+                    issues = service_combination_issues(features)
+                    if issues:
+                        preview = "\n".join(f"- {issue}" for issue in issues[:5])
+                        remaining = len(issues) - 5
+                        more = f"\n- ... and {remaining} more" if remaining > 0 else ""
+                        st.error(
+                            "Inconsistent service combinations found. Fix these rows "
+                            f"before scoring:\n{preview}{more}"
                         )
-                    except Exception as exc:  # noqa: BLE001
-                        st.error(f"Could not score the uploaded customers: {exc}")
                     else:
-                        combined = pd.concat(
-                            [features.reset_index(drop=True), result.reset_index(drop=True)],
-                            axis=1,
-                        ).sort_values("churn_probability", ascending=False)
-                        flagged = int(result["churn_prediction"].sum())
-                        high_risk = int((result["risk_band"] == "high").sum())
+                        try:
+                            result = score(
+                                get_model(),
+                                features,
+                                threshold=threshold,
+                                low_upper=low_upper,
+                                medium_upper=medium_upper,
+                            )
+                        except Exception as exc:  # noqa: BLE001
+                            st.error(f"Could not score the uploaded customers: {exc}")
+                        else:
+                            combined = pd.concat(
+                                [
+                                    features.reset_index(drop=True),
+                                    result.reset_index(drop=True),
+                                ],
+                                axis=1,
+                            ).sort_values("churn_probability", ascending=False)
+                            flagged = int(result["churn_prediction"].sum())
+                            high_risk = int((result["risk_band"] == "high").sum())
 
-                        with st.container(horizontal=True):
-                            st.metric("Customers scored", f"{len(result):,}", border=True)
-                            st.metric("Flagged for contact", f"{flagged:,}", border=True)
-                            st.metric("High risk", f"{high_risk:,}", border=True)
+                            with st.container(horizontal=True):
+                                st.metric(
+                                    "Customers scored", f"{len(result):,}", border=True
+                                )
+                                st.metric(
+                                    "Flagged for contact", f"{flagged:,}", border=True
+                                )
+                                st.metric("High risk", f"{high_risk:,}", border=True)
 
-                        st.dataframe(
-                            combined,
-                            hide_index=True,
-                            column_config={
-                                "churn_probability": st.column_config.ProgressColumn(
-                                    "Churn probability",
-                                    min_value=0,
-                                    max_value=1,
-                                    format="percent",
-                                ),
-                                "churn_prediction": st.column_config.NumberColumn(
-                                    "Flagged", format="%d"
-                                ),
-                            },
-                        )
-                        st.download_button(
-                            "Download scores",
-                            data=combined.to_csv(index=False).encode("utf-8"),
-                            file_name="churn_scores.csv",
-                            mime="text/csv",
-                            icon=":material/download:",
-                        )
+                            st.dataframe(
+                                combined,
+                                hide_index=True,
+                                column_config={
+                                    "churn_probability": st.column_config.ProgressColumn(
+                                        "Churn probability",
+                                        min_value=0,
+                                        max_value=1,
+                                        format="percent",
+                                    ),
+                                    "churn_prediction": st.column_config.NumberColumn(
+                                        "Flagged", format="%d"
+                                    ),
+                                },
+                            )
+                            st.download_button(
+                                "Download scores",
+                                data=combined.to_csv(index=False).encode("utf-8"),
+                                file_name="churn_scores.csv",
+                                mime="text/csv",
+                                icon=":material/download:",
+                            )
