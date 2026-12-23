@@ -28,10 +28,10 @@
   },
   "model_selection": {
     "criterion": "cross-validation F1 (mean over 5 folds)",
-    "cv_f1": 0.6377604374516253
+    "cv_f1": 0.6334835746655403
   },
   "threshold": {
-    "value": 0.409,
+    "value": 0.404,
     "method": "out-of-fold expected net benefit with a 40% contact-capacity limit",
     "selected_on": "5-fold out-of-fold predictions on the training split",
     "assumptions": {
@@ -41,17 +41,17 @@
       "max_contact_rate": 0.4
     },
     "oof_metrics": {
-      "net_benefit_usd": 104005,
-      "recall": 0.7979933110367893,
-      "contacts": 2256
+      "net_benefit_usd": 103940,
+      "recall": 0.797324414715719,
+      "contacts": 2253
     }
   },
   "test_metrics_at_threshold": {
-    "accuracy": 0.7501774308019872,
-    "precision": 0.5190972222222222,
-    "recall": 0.7994652406417112,
-    "f1": 0.6294736842105263,
-    "roc_auc": 0.8422124053837609
+    "accuracy": 0.7452093683463449,
+    "precision": 0.5128205128205128,
+    "recall": 0.8021390374331551,
+    "f1": 0.6256517205422315,
+    "roc_auc": 0.8412604303908651
   },
   "risk_bands": {
     "low_upper": 0.3,
@@ -60,7 +60,7 @@
   },
   "data": {
     "source": "IBM Telco Customer Churn (Kaggle)",
-    "rows": 7043,
+    "rows": 7021,
     "churn_rate": 0.2653698707936959
   },
   "reproducibility": {
@@ -69,5 +69,5 @@
     "scikit_learn": "1.7.2",
     "imbalanced_learn": "0.14.2"
   },
-  "generated_at": "2026-12-23T15:22:33.282024+00:00"
+  "generated_at": "2026-12-23T17:12:31.651484+00:00"
 }
