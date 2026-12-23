@@ -145,6 +145,10 @@ resolves.
 ```bash
 streamlit run Streamlit/app.py
 ```
+or run at :
+```bash
+https://telecom-churn-detection.streamlit.app/
+```
 
 Five pages: **Overview** (key metrics + SHAP drivers), **Data explorer** (class
 balance, churn rate by segment, outliers, data quality), **Model performance**
