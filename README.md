@@ -153,8 +153,7 @@ https://telecom-churn-detection.streamlit.app/
 Five pages: **Overview** (key metrics + SHAP drivers), **Data explorer** (class
 balance, churn rate by segment, outliers, data quality), **Model performance**
 (interactive test-set threshold, confusion matrix, ROC, experiment tables,
-diagnostics, SHAP), **Retention simulator** (threshold and business assumptions),
-and **Churn prediction** (single customer or batch CSV, with downloadable scores).
+diagnostics, SHAP), and **Churn prediction** (single customer or batch CSV, with downloadable scores).
 
 The original single-file dashboard is still available:
 
