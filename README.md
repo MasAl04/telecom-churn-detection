@@ -173,7 +173,7 @@ streamlit run app.py
   (CV F1 0.6335 vs 0.6334), so "best" here means "best in this comparison", not
   "clearly superior".
 
-## Konclussion
+## Conclussion
 
 **In plain English:** This project predicts which telecom customers are about to leave, so the retention team can call them first.
 
